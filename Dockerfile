@@ -26,7 +26,7 @@ RUN --mount=type=bind,source=scripts/licenses/rust-notices.py,target=/tmp/rust-n
       --out /notices/Rust-Notices.txt --rust-std /notices/Rust-Licenses.html
 
 
-FROM node:22-bookworm-slim AS web-builder
+FROM node:23-bookworm-slim AS web-builder
 
 WORKDIR /src/ui
 
