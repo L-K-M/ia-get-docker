@@ -35,6 +35,27 @@ jobs:
           grep -q 'Third-Party-Notices.txt' README.md
           grep -q 'Rust-Licenses.html' README.md
 
+      # The notices step of the image build fails when the interpreter and
+      # the [cpython] notices pin disagree; catch a bump of only one of them
+      # here, before the slower image build.
+      - name: Check the CPython notices pin matches the base image
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          dockerfile = Path("Dockerfile").read_text(encoding="utf-8")
+          base = re.search(r"^FROM python:(\d+\.\d+\.\d+)-slim-bookworm AS base$", dockerfile, re.M)
+          if base is None:
+              sys.exit("Dockerfile: pin the base image to an exact python:X.Y.Z-slim-bookworm release")
+          pins = tomllib.loads(Path("licenses/python-notices.toml").read_text(encoding="utf-8"))["cpython"]["versions"]
+          if pins != [base.group(1)]:
+              sys.exit(f"licenses/python-notices.toml: [cpython] pins {pins}, "
+                       f"but the base image is CPython {base.group(1)}")
+          PY
+
       # Browsers send no X-API-Key header, so the UI's license notices must
       # stay reachable when API_KEY is set.
       - name: Check the notices route skips the API key
