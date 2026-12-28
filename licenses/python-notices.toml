@@ -31,12 +31,14 @@ covers = ["native:pip/_vendor/distlib/*.exe"]
 [cpython]
 # The base image's interpreter. Its LICENSE.txt (PSF) is added
 # automatically; this adds "Licenses and Acknowledgements for Incorporated
-# Software" from Doc/license.rst at v3.14.9 (fetch-cpython-notices.py), which
-# has the expat and libmpdec sections. The readline and _gdbm modules link
+# Software" from Doc/license.rst at v3.14.11 (fetch-cpython-notices.py), which
+# has the expat and libmpdec sections. The Dockerfile pins the same patch
+# release as its base image; bump both together, or the build fails here.
+# The readline and _gdbm modules link
 # the base image's Debian libreadline8 and libgdbm6 (GPL-3.0-or-later)
 # dynamically; their copyright files and the GPL text ship with those
 # packages, and OS-Packages.txt names their exact source versions.
-versions = ["3.14.9"]
+versions = ["3.14.11"]
 files = ["cpython-3.14-incorporated.txt"]
 source = "GNU readline and GNU gdbm: the Debian bookworm packages libreadline8 (source package readline) and libgdbm6 (source package gdbm) from the base image; OS-Packages.txt next to this file lists their exact source versions with snapshot.debian.org links"
 covers = ["expat", "mpdecimal", "gnu-readline", "gnu-gdbm"]
