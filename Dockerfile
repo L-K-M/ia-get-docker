@@ -41,7 +41,7 @@ RUN npm run build
 # The exact patch release: licenses/python-notices.toml pins the CPython
 # version its notices were checked for, so a floating tag would fail the
 # notices step below on every upstream patch release. Bump both together.
-FROM python:3.14.11-slim-bookworm AS base
+FROM python:3.15.3-slim-bookworm AS base
 
 FROM base AS runtime
 
